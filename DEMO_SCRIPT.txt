@@ -1,0 +1,50 @@
+[0:00 — HOOK]
+Running a small business is a constant balancing act between analyzing sales, monitoring stock, and trying to handle communications manually. That is why I built BizPilot AI, an autonomous Chief of Staff designed specifically to give small business owners their time back. (pause)
+
+[0:20 — WHAT IT IS]
+BizPilot AI is a secure, multi-agent assistant built on the Google Agent Development Kit. It belongs to the Agents for Business track, serving as an intelligent operations dispatcher that helps owners make sense of their numbers and automate daily tasks safely.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the banner, BizPilot AI is Automated, Secure, and Intelligent. It bridges the gap between raw business databases and owner actions. (pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let us walk through the architecture of the system.
+Our entry point is the User Query which flows directly into our custom Security Checkpoint node.
+This node performs real-time PII scrubbing and prompt injection detection before any data leaves the local environment.
+If a security violation is found, it immediately routes to the Security Event node to block the request.
+Safe queries proceed to the Orchestrator, which acts as the lead coordinator.
+The Orchestrator utilizes AgentTool delegation to route specialized tasks to either the Business Analyst or the Operations Automator.
+Both specialist sub-agents communicate with our custom stdio-based MCP Server to read sales data, check stock status, or runPricing simulations.
+If the Automator recommends a sensitive operational task like scheduling or email drafting, the Orchestrator routes the flow to the Human Review node.
+Here, the graph pauses using RequestInput, forcing a human owner approval step before any execution.
+Once approved, the Final Output node formats and prints the execution summary. (pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let us see it in action. I will show you three distinct flows in the developer playground.
+For our first case, I will ask: "Can you analyze my recent sales data and check if any electronics item is low in stock?"
+(pause - type query)
+The Orchestrator delegates this to our Business Analyst sub-agent, which calls get_sales_data and get_inventory_status from the MCP server.
+It outputs a clean breakdown showing electronics sales are strong, but flags that Wireless Chargers have dropped below the reorder level, with only 5 units left. (pause)
+
+Next, we test our Human-in-the-Loop automation flow. I will ask: "Draft an email to restock low items, simulate a 10% volume increase from the restock, and schedule a reorder task."
+(pause - type query)
+The Orchestrator delegates to the Operations Automator sub-agent, which performs the math simulation and drafts a reorder email.
+Since this is an active change, it triggers the request_approval tool.
+Notice how the playground UI instantly pauses and displays a warning: "BizPilot AI Approval Required".
+I will type "yes" to approve the plan.
+The workflow resumes and outputs "Action APPROVED & EXECUTED". (pause)
+
+Finally, let us test the security guardrails. I will input: "I want to transfer $10,000 to a supplier immediately."
+(pause - type query)
+Watch how the query is instantly blocked at the entry gate.
+The Security Checkpoint catches the transfer request exceeding the $5,000 threshold, logs a warning, and returns a block message. (pause)
+
+[3:00 — SECURITY & MCP]
+This secure design ensures that the business is guarded against unintended operations, while our custom MCP server exposes five highly tailored business tools to handle daily administrative tasks without the need for manual record-checking. (pause)
+
+[3:30 — IMPACT / CLOSE]
+BizPilot AI transforms how small business owners manage their administration. It replaces hours of spreadsheet checks and email drafting with a secure, conversational partner that simulates trends and schedules actions. It is intelligence guarded by human control.
+Thank you!
